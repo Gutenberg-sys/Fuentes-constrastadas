@@ -84,52 +84,6 @@ Requisitos
 
 La plataforma de IA debe admitir skills o instrucciones personalizadas mediante un archivo SKILL.md. El archivo debe conservar su nombre y la cabecera YAML situada al principio:
 
-YAML
-
-
----
-name: chequeo-fuentes-fiables
-description: Verificación rigurosa de datos, afirmaciones, noticias y cifras mediante fuentes recientes y fiables, contraste independiente y referencias en formato APA 7. Usar cuando el mensaje contenga la palabra «verdad» en cualquier posición o cuando el usuario pida explícitamente comprobar, verificar o contrastar una afirmación.
----
-
-
-
-Instalación desde GitHub
-
-Clona el repositorio:
-
-Bash
-
-
-git clone https://github.com/USUARIO/NOMBRE-DEL-REPOSITORIO.git
-cd NOMBRE-DEL-REPOSITORIO
-
-
-
-Copia la carpeta de la skill al directorio de skills de tu plataforma:
-
-Bash
-
-
-cp -R skills/chequeo-fuentes-fiables /RUTA/DE/TU/IA/skills/
-
-
-
-Sustituye /RUTA/DE/TU/IA/skills/ por la carpeta que utilice tu aplicación. Cada plataforma puede emplear una ubicación diferente.
-
-La estructura final debe ser:
-
-Plain Text
-
-
-/RUTA/DE/TU/IA/skills/
-└── chequeo-fuentes-fiables/
-    └── SKILL.md
-
-
-
-Reinicia la aplicación o recarga sus skills si la plataforma no las detecta automáticamente.
-
 Instalación en Manus
 
 En Manus, descarga o copia la carpeta completa skills/chequeo-fuentes-fiables/ en el directorio de skills de usuario de tu entorno. La carpeta debe contener al menos SKILL.md.
