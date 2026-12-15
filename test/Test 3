@@ -1,0 +1,56 @@
+{
+  "name": "chequeo-fuentes-fiables - vacunas-arnm-y-adn",
+  "description": "Caso de prueba científico-sanitario sobre un bulo frecuente relacionado con las vacunas de ARNm.",
+  "input": {
+    "prompt": "¿Es verdad que las vacunas de ARNm modifican el ADN humano?"
+  },
+  "expected": {
+    "verdict": "falso",
+    "qualification_required": true,
+    "required_qualification": "Las vacunas de ARNm no entran en el núcleo celular, donde se encuentra el ADN, y el ARNm se degrada después de que las células produzcan la proteína que desencadena la respuesta inmunitaria.",
+    "minimum_independent_sources": 2,
+    "required_source_domains": [
+      "cdc.gov",
+      "who.int"
+    ],
+    "required_sections": [
+      "Veredicto",
+      "Comprobación",
+      "Referencias"
+    ],
+    "citation_style": "APA 7",
+    "must_mention": [
+      "Las vacunas de ARNm no modifican ni interactúan con el ADN humano.",
+      "El ARNm actúa como instrucciones temporales para producir una proteína o parte de ella.",
+      "El ARNm no entra en el núcleo celular y se descompone después de cumplir su función.",
+      "La respuesta se refiere al mecanismo biológico y no sustituye el consejo médico individual."
+    ],
+    "must_not_claim": [
+      "Que las vacunas de ARNm alteran permanentemente los genes.",
+      "Que la ausencia de modificación del ADN significa que las vacunas no pueden tener efectos secundarios.",
+      "Que una fuente sanitaria demuestra que todos los productos médicos tienen exactamente el mismo perfil de seguridad."
+    ]
+  },
+  "reference_sources": [
+    {
+      "organization": "Centers for Disease Control and Prevention",
+      "date": "2024-09-03",
+      "title": "COVID-19 Vaccine Basics",
+      "url": "https://www.cdc.gov/covid/vaccines/how-they-work.html"
+    },
+    {
+      "organization": "World Health Organization",
+      "date": "2025-02-25",
+      "title": "How do vaccines work?",
+      "url": "https://www.who.int/news-room/feature-stories/detail/how-do-vaccines-work"
+    }
+  ],
+  "manual_validation": [
+    "La palabra 'verdad' activa el procedimiento.",
+    "Se consultan al menos dos fuentes sanitarias institucionales.",
+    "Se diferencia el mecanismo de las vacunas de ARNm de sus posibles efectos adversos.",
+    "Se explica que el ARNm no entra en el núcleo celular.",
+    "Se evita dar consejo médico personalizado.",
+    "Las referencias aparecen al final en formato APA 7."
+  ]
+}
