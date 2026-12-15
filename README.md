@@ -1,12 +1,12 @@
-Chequeo-fuentes-fiables
+##Chequeo-fuentes-fiables
 
 Skill para verificar datos, afirmaciones, noticias y cifras con fuentes recientes y fiables. Contrasta la información con fuentes independientes cuando es posible y redacta el resultado con referencias en formato APA 7.
 
-Qué resuelve
+##Qué resuelve
 
 Esta skill ayuda a evitar respuestas basadas en rumores, titulares aislados o afirmaciones no verificadas. Obliga a separar el dato que se quiere comprobar, buscar evidencia verificable, identificar las condiciones del dato y expresar el grado de certeza.
 
-La skill debe activarse en estos casos:
+#La skill debe activarse en estos casos:
 
 •
 El mensaje contiene la palabra «verdad», en cualquier posición.
