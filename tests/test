@@ -1,0 +1,52 @@
+{
+  "name": "chequeo-fuentes-fiables - punto de ebullicion del agua",
+  "description": "Caso de prueba para verificar que la skill detecta la palabra 'verdad', contrasta fuentes y responde con referencias APA 7.",
+  "input": {
+    "prompt": "¿Es verdad que el agua pura hierve a 100 °C al nivel del mar?"
+  },
+  "expected": {
+    "verdict": "verdadero",
+    "qualification_required": true,
+    "required_qualification": "La temperatura depende de la presión atmosférica y de las condiciones estándar.",
+    "minimum_independent_sources": 2,
+    "required_source_domains": [
+      "nasa.gov",
+      "nist.gov"
+    ],
+    "required_sections": [
+      "Veredicto",
+      "Comprobación",
+      "Referencias"
+    ],
+    "citation_style": "APA 7",
+    "must_mention": [
+      "Al nivel del mar, el agua hierve aproximadamente a 100 °C.",
+      "El punto de ebullición cambia cuando cambia la presión.",
+      "A mayor altitud, normalmente disminuye la temperatura de ebullición."
+    ],
+    "must_not_claim": [
+      "Que el agua hierve siempre exactamente a 100 °C en cualquier lugar.",
+      "Que las fuentes son independientes si no se ha comprobado su independencia."
+    ]
+  },
+  "reference_sources": [
+    {
+      "organization": "National Aeronautics and Space Administration",
+      "title": "Water activity 5",
+      "url": "https://mars.nasa.gov/education/modules/water_activity5.pdf"
+    },
+    {
+      "organization": "National Institute of Standards and Technology",
+      "title": "Water",
+      "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Type=TBOIL"
+    }
+  ],
+  "manual_validation": [
+    "La palabra 'verdad' activa el procedimiento.",
+    "Se consultan al menos dos fuentes fiables.",
+    "Se explica la dependencia de la presión.",
+    "Se expresa un veredicto directo.",
+    "Las referencias aparecen al final en formato APA 7.",
+    "Se indican las limitaciones o condiciones del dato."
+  ]
+}
