@@ -1,0 +1,64 @@
+name: Validar fixtures
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-json:
+    name: Validar JSON de los tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Validar fixtures JSON
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          files = sorted(Path("tests").glob("*.json"))
+          files += sorted(Path(".").glob("test-chequeo-fuentes-fiables*.json"))
+          files = sorted(set(files))
+
+          if not files:
+              raise SystemExit("No se encontraron fixtures JSON")
+
+          for path in files:
+              with path.open(encoding="utf-8") as file:
+                  data = json.load(file)
+
+              if not isinstance(data, dict):
+                  raise SystemExit(f"{path}: el documento raíz debe ser un objeto JSON")
+
+              required = {"name", "description", "input", "expected", "reference_sources", "manual_validation"}
+              missing = required - data.keys()
+              if missing:
+                  raise SystemExit(f"{path}: faltan campos: {', '.join(sorted(missing))}")
+
+              if not isinstance(data["input"].get("prompt"), str):
+                  raise SystemExit(f"{path}: input.prompt debe ser texto")
+
+              expected = data["expected"]
+              for field in ("verdict", "required_sections", "must_mention", "must_not_claim"):
+                  if field not in expected:
+                      raise SystemExit(f"{path}: expected.{field} es obligatorio")
+
+              print(f"OK: {path}")
+          PY
+
+      - name: Comprobar que existe la skill
+        shell: bash
+        run: test -s skills/chequeo-fuentes-fiables/SKILL.md
