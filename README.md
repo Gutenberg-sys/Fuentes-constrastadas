@@ -96,98 +96,8 @@ Si tu plataforma no admite skills, abre skills/chequeo-fuentes-fiables/SKILL.md,
 
 En ese caso, la IA no tendrá necesariamente un disparador automático. Incluye instrucciones como:
 
-Plain Text
 
-
-Usa estas instrucciones cada vez que el mensaje contenga la palabra «verdad» o cuando te pida verificar, comprobar o contrastar un dato.
-
-
-
-Uso básico
-
-Después de instalar la skill, basta con escribir una pregunta normal:
-
-Plain Text
-
-
-¿Es verdad que el agua pura hierve a 100 °C al nivel del mar?
-
-
-
-También se puede activar de forma explícita:
-
-Plain Text
-
-
-Comprueba si es verdad que las vacunas de ARNm modifican el ADN humano.
-
-
-
-La IA debe buscar información actualizada cuando el dato pueda haber cambiado. Para hechos estables, también debe priorizar fuentes fiables y explicar las condiciones que afectan al resultado.
-
-Cómo debe verse la respuesta esperada
-
-Toda respuesta de verificación debe comenzar con una conclusión directa y continuar con la evidencia. El formato recomendado es:
-
-Markdown
-
-
-## Veredicto
-
-**Verdadero**, con una precisión: el agua pura hierve aproximadamente a 100 °C
-al nivel del mar cuando la presión atmosférica se aproxima a la presión estándar.
-
-## Comprobación
-
-El National Institute of Standards and Technology registra para el agua un punto
- de ebullición normal cercano a 373,15 K, equivalente a aproximadamente 100 °C.
-La NASA también explica que el agua hierve normalmente a 100 °C al nivel del mar.
-
-La temperatura cambia con la presión atmosférica. Por eso, el agua hierve a una
-temperatura inferior en lugares situados a mayor altitud.
-
-## Referencias
-
-National Aeronautics and Space Administration. (1999). *Water activity 5* [PDF].
-https://mars.nasa.gov/education/modules/water_activity5.pdf
-
-National Institute of Standards and Technology. (s. f.). *Water*. NIST Chemistry
-WebBook. https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Type=TBOIL
-
-
-
-La respuesta puede usar otro texto equivalente, pero debe conservar estas tres partes:
-
-•
-Veredicto: conclusión clara y visible.
-
-•
-Comprobación: evidencia, contexto, fechas y matices.
-
-•
-Referencias: fuentes en formato APA 7 con URL cuando exista.
-
-Posibles veredictos
-
-La IA puede utilizar una de estas categorías:
-
-Veredicto
-Uso
-Verdadero
-La afirmación coincide con la evidencia y sus condiciones están claras.
-Falso
-La evidencia contradice la afirmación.
-Parcialmente cierto
-La afirmación contiene una parte correcta y otra incorrecta o exagerada.
-No demostrado
-No existe evidencia suficiente para confirmarla o refutarla.
-Desactualizado
-Fue cierta o se basó en datos anteriores, pero ya no describe la situación actual.
-
-
-
-
-Flujo de verificación
+#Flujo de verificación
 
 1.
 Identificar la afirmación. Separar las afirmaciones compuestas y comprobar cada una por separado.
@@ -244,18 +154,6 @@ No presentar como actual un dato que pueda haber cambiado sin comprobar su fecha
 Estructura del repositorio
 
 Plain Text
-
-
-.
-├── README.md
-├── skills/
-│   └── chequeo-fuentes-fiables/
-│       └── SKILL.md
-└── tests/
-    ├── test-chequeo-fuentes-fiables.json
-    ├── test-chequeo-fuentes-fiables-02.json
-    └── test-chequeo-fuentes-fiables-03.json
-
 
 
 SKILL.md contiene las instrucciones operativas que utiliza la IA. Los archivos JSON son fixtures: describen la entrada, el resultado esperado, las fuentes de referencia y los criterios para revisar una respuesta.
